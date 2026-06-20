@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料輸入 Data Entry · Nubo Design Style</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/nubo-design.css">
+
+<script>
+  (function () {
+    var mode = localStorage.getItem("nubo-theme") || "system";
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", mode === "system" ? (dark ? "dark" : "light") : mode);
+    var a = localStorage.getItem("nubo-accent");
+    if (a) {
+      document.documentElement.style.setProperty("--p-accent", a);
+      var m = a.replace("#", ""), r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+      document.documentElement.style.setProperty("--p-accent-ink", (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? "#1a1a1a" : "#ffffff");
+    }
+  })();
+</script>
+</head>
+<body data-page="data-entry" data-root="../">
+
+<div id="nubo-chrome"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="nubo-sidebar"></aside>
+  <div class="content">
+
+    <!-- 表單 -->
+    <section class="section" data-reveal data-nav="表單 Form" id="form">
+      <h2 class="section-head">表單 Form</h2>
+      <p class="section-sub">label + 欄位 + 說明 + 驗證態（紅／綠）的標準表單組合。</p>
+      <div class="card">
+        <div class="settings-grid">
+          <div class="field"><label for="f-name">專案名稱</label><input id="f-name" type="text" placeholder="例如：nubo-web"></div>
+          <div class="field"><label for="f-owner">擁有者</label>
+            <select id="f-owner"><option>個人</option><option>團隊 A</option><option>團隊 B</option></select>
+          </div>
+          <div class="field error">
+            <label for="f-slug">網址代稱</label>
+            <input id="f-slug" type="text" value="My Project">
+            <div class="help">只能使用小寫英文、數字與連字號。</div>
+          </div>
+          <div class="field success">
+            <label for="f-mail">通知信箱</label>
+            <input id="f-mail" type="email" value="team@nubo.dev">
+            <div class="help">格式正確。</div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label for="f-desc">描述</label>
+          <textarea id="f-desc" rows="3" placeholder="簡短描述這個專案…"></textarea>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span> 建立後立即啟用</label>
+        <div class="btn-row">
+          <button class="btn" data-action="message" data-kind="success" data-text="專案已建立">建立專案</button>
+          <button class="btn ghost">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 輸入框 -->
+    <section class="section" data-reveal data-nav="輸入框 Input" id="input">
+      <h2 class="section-head">輸入框 Input</h2>
+      <div class="card">
+        <div class="settings-grid">
+          <div class="field"><label for="i-text">文字</label><input id="i-text" type="text" placeholder="文字輸入…"></div>
+          <div class="field"><label for="i-pwd">密碼</label><input id="i-pwd" type="password" placeholder="••••••••"></div>
+          <div class="field"><label for="i-num">數字</label><input id="i-num" type="number" value="42"></div>
+          <div class="field"><label for="i-tel">電話</label><input id="i-tel" type="tel" placeholder="0900-000-000"></div>
+        </div>
+        <hr class="divider">
+        <div class="settings-grid">
+          <div class="field">
+            <label for="i-search">帶圖示的搜尋框</label>
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="i-search" type="search" placeholder="搜尋關鍵字…">
+            </div>
+          </div>
+          <div class="field">
+            <label for="i-amount">前後綴 Input group</label>
+            <div class="input-group"><span class="addon">$</span><input id="i-amount" type="number" placeholder="0.00"><span class="addon">TWD</span></div>
+          </div>
+          <div class="field">
+            <label for="i-site">附按鈕</label>
+            <div class="input-group"><input id="i-site" type="text" placeholder="輸入後送出"><button class="btn">送出</button></div>
+          </div>
+        </div>
+        <div class="field" style="margin:14px 0 0">
+          <label for="i-area">多行文字 Textarea</label>
+          <textarea id="i-area" rows="3" placeholder="多行輸入，focus 時邊框轉 accent 並帶外光暈。"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 選擇控制項 -->
+    <section class="section" data-reveal data-nav="選擇 Selection" id="selection">
+      <h2 class="section-head">選擇控制項 Checkbox / Radio / Switch / Select</h2>
+      <div class="card">
+        <div class="settings-grid">
+          <div class="field">
+            <label>核取方塊 Checkbox</label>
+            <label class="check"><input type="checkbox" checked><span class="box"></span> 接受條款</label><br>
+            <label class="check" style="margin-top:8px"><input type="checkbox"><span class="box"></span> 訂閱電子報</label>
+          </div>
+          <div class="field">
+            <label>單選 Radio</label>
+            <label class="radio"><input type="radio" name="plan" checked><span class="box"></span> 月繳</label><br>
+            <label class="radio" style="margin-top:8px"><input type="radio" name="plan"><span class="box"></span> 年繳</label>
+          </div>
+          <div class="field">
+            <label>開關 Switch</label>
+            <label class="switch"><input type="checkbox" checked><span class="track"></span> 啟用通知</label><br>
+            <label class="switch" style="margin-top:8px"><input type="checkbox"><span class="track"></span> 深色模式自動</label>
+          </div>
+          <div class="field">
+            <label for="s-mode">下拉條 Select</label>
+            <select id="s-mode"><option>自動</option><option>手動</option><option>排程</option></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 滑桿 -->
+    <section class="section" data-reveal data-nav="滑桿 Slider" id="slider">
+      <h2 class="section-head">滑桿 Slider</h2>
+      <div class="card">
+        <div class="settings-grid">
+          <div class="field">
+            <label for="s-range">音量 — <span id="rangeVal">60</span></label>
+            <input id="s-range" type="range" min="0" max="100" value="60" data-out="rangeVal">
+          </div>
+          <div class="field">
+            <label for="s-range2">亮度 — <span id="rangeVal2">35</span></label>
+            <input id="s-range2" type="range" min="0" max="100" value="35" data-out="rangeVal2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 日期 -->
+    <section class="section" data-reveal data-nav="日期 DatePicker" id="datepicker">
+      <h2 class="section-head">日期選擇 DatePicker</h2>
+      <p class="section-sub">月曆面板支援單日與區間選取，箭頭可切換月份。</p>
+      <div class="card" style="display:flex;gap:24px;flex-wrap:wrap">
+        <div class="field" style="margin:0">
+          <label>單日 Single</label>
+          <div class="datepicker" data-mode="single" style="display:block;max-width:240px">
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input class="dp-input" type="text" readonly placeholder="選擇日期…">
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label>區間 Range</label>
+          <div class="datepicker" data-mode="range" style="display:block;max-width:300px">
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input class="dp-input" type="text" readonly placeholder="開始 ～ 結束">
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label for="i-native-date">原生 date / time</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="i-native-date" type="date" style="width:auto">
+            <input type="time" style="width:auto">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 級聯 -->
+    <section class="section" data-reveal data-nav="級聯 Cascader" id="cascader">
+      <h2 class="section-head">級聯選擇 Cascader</h2>
+      <p class="section-sub">多層級資料逐欄展開選取（國家 → 城市 → 行政區）。</p>
+      <div class="card">
+        <div class="cascader" id="casDemo">
+          <div class="cascader-trigger"><span class="cas-label cas-ph">請選擇地區…</span><span class="cas-caret">▾</span></div>
+          <div class="cascader-pop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自動完成 -->
+    <section class="section" data-reveal data-nav="自動完成 AutoComplete" id="autocomplete">
+      <h2 class="section-head">自動完成 AutoComplete</h2>
+      <p class="section-sub">輸入即時過濾建議，支援鍵盤上下鍵與 Enter 選取、相符片段高亮。</p>
+      <div class="card">
+        <div class="field" style="max-width:340px;margin:0">
+          <label for="ac-in">搜尋程式語言</label>
+          <div class="autocomplete" data-source='["JavaScript","TypeScript","Python","Java","Go","Rust","Ruby","Kotlin","Swift","C++","C#","PHP","Scala","Elixir","Haskell"]'>
+            <input id="ac-in" type="text" placeholder="輸入 ja、ty、py…" autocomplete="off">
+            <div class="ac-pop"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 穿梭框 -->
+    <section class="section" data-reveal data-nav="穿梭框 Transfer" id="transfer">
+      <h2 class="section-head">穿梭框 Transfer</h2>
+      <p class="section-sub">勾選項目後用中間按鈕在兩欄間搬移。</p>
+      <div class="card">
+        <div class="transfer">
+          <div class="transfer-panel" data-side="source">
+            <div class="transfer-head"><span>可選 Source</span><span class="tr-count"></span></div>
+            <div class="transfer-body">
+              <label class="transfer-item"><input type="checkbox"> 內容管理</label>
+              <label class="transfer-item"><input type="checkbox"> 數據分析</label>
+              <label class="transfer-item"><input type="checkbox"> 權限控制</label>
+              <label class="transfer-item"><input type="checkbox"> 通知中心</label>
+              <label class="transfer-item"><input type="checkbox"> 計費管理</label>
+            </div>
+          </div>
+          <div class="transfer-mid">
+            <button class="btn ghost sm tr-to-target" aria-label="移到右側">›</button>
+            <button class="btn ghost sm tr-to-source" aria-label="移到左側">‹</button>
+          </div>
+          <div class="transfer-panel" data-side="target">
+            <div class="transfer-head"><span>已選 Target</span><span class="tr-count"></span></div>
+            <div class="transfer-body">
+              <label class="transfer-item"><input type="checkbox"> 儀表板</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 上傳 -->
+    <section class="section" data-reveal data-nav="上傳 Upload" id="upload">
+      <h2 class="section-head">上傳 Upload</h2>
+      <p class="section-sub">點擊或拖放選檔，下方清單顯示檔名、大小與模擬上傳進度，可移除。</p>
+      <div class="card">
+        <input type="file" id="upFile" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+        <div class="dropzone" data-input="upFile" data-list="upList">把檔案拖到這裡，或 <strong>點擊選取</strong></div>
+        <div class="upload-list" id="upList"></div>
+      </div>
+    </section>
+
+    <!-- 評分 + 顏色 -->
+    <section class="section" data-reveal data-nav="評分／顏色 Rate" id="rate">
+      <h2 class="section-head">評分 Rate 與顏色 ColorPicker</h2>
+      <div class="card" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+        <div>
+          <label style="margin-bottom:8px">星等評分（hover 有心跳動畫）</label>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="rating" data-out="ratingVal" aria-label="評分">
+              <button class="star on" data-v="1" aria-label="1 星"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></button>
+              <button class="star on" data-v="2" aria-label="2 星"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></button>
+              <button class="star on" data-v="3" aria-label="3 星"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></button>
+              <button class="star" data-v="4" aria-label="4 星"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></button>
+              <button class="star" data-v="5" aria-label="5 星"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></button>
+            </div>
+            <span class="muted small" id="ratingVal">3 / 5</span>
+          </div>
+        </div>
+        <div>
+          <label for="s-color" style="margin-bottom:8px">顏色 ColorPicker</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="s-color" type="color" value="#328a97">
+            <input id="s-file2" type="file" style="max-width:200px">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /shell -->
+
+<div id="nubo-overlays"></div>
+
+<script src="../partials/layout.js"></script>
+<script src="../js/components.js"></script>
+</body>
+</html>

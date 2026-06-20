@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回饋 Feedback · Nubo Design Style</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/nubo-design.css">
+
+<script>
+  (function () {
+    var mode = localStorage.getItem("nubo-theme") || "system";
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", mode === "system" ? (dark ? "dark" : "light") : mode);
+    var a = localStorage.getItem("nubo-accent");
+    if (a) {
+      document.documentElement.style.setProperty("--p-accent", a);
+      var m = a.replace("#", ""), r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+      document.documentElement.style.setProperty("--p-accent-ink", (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? "#1a1a1a" : "#ffffff");
+    }
+  })();
+</script>
+</head>
+<body data-page="feedback" data-root="../">
+
+<div id="nubo-chrome"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="nubo-sidebar"></aside>
+  <div class="content">
+
+    <!-- 警示 -->
+    <section class="section" data-reveal data-nav="警示 Alert" id="alert">
+      <h2 class="section-head">警示訊息 Alert</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="alert info"><span class="alert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><div><div class="alert-title">提示</div>這是一則一般資訊提示。</div></div>
+        <div class="alert success"><span class="alert-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><div><div class="alert-title">成功</div>操作已成功完成。</div></div>
+        <div class="alert warn"><span class="alert-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><div class="alert-title">注意</div>這個動作可能無法復原。</div></div>
+        <div class="alert error"><span class="alert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><div><div class="alert-title">錯誤</div>發生了一個問題，請稍後再試。</div></div>
+      </div>
+    </section>
+
+    <!-- Message -->
+    <section class="section" data-reveal data-nav="全域提示 Message" id="message">
+      <h2 class="section-head">全域提示 Message</h2>
+      <p class="section-sub">頂部置中的輕量提示，自動消失，從上方滑入。</p>
+      <div class="card">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn" data-action="message" data-kind="success" data-text="儲存成功">成功</button>
+          <button class="btn ghost" data-action="message" data-kind="info" data-text="已複製到剪貼簿">資訊</button>
+          <button class="btn ghost" data-action="message" data-kind="warn" data-text="額度即將用盡">警示</button>
+          <button class="btn danger" data-action="message" data-kind="error" data-text="連線失敗">錯誤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification -->
+    <section class="section" data-reveal data-nav="通知 Notification" id="notification">
+      <h2 class="section-head">通知 Notification</h2>
+      <p class="section-sub">右上角帶標題與描述的通知卡，從右側滑入，數秒後自動關閉。</p>
+      <div class="card">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn" data-action="notify" data-kind="success" data-title="部署完成" data-text="v1.4.0 已成功上線。">成功通知</button>
+          <button class="btn ghost" data-action="notify" data-kind="info" data-title="新訊息" data-text="你有 3 則未讀訊息。">資訊通知</button>
+          <button class="btn ghost" data-action="notify" data-kind="warn" data-title="即將到期" data-text="憑證將於 7 天後過期。">警示通知</button>
+          <button class="btn danger" data-action="notify" data-kind="error" data-title="任務失敗" data-text="建置在第 3 步失敗。">錯誤通知</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section class="section" data-reveal data-nav="對話框 Modal" id="modal">
+      <h2 class="section-head">對話框 Modal 與 Toast</h2>
+      <div class="card">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn" data-action="modal">開啟 Modal</button>
+          <button class="btn outline" data-action="toast" data-text="這是一則 Toast 通知">顯示 Toast</button>
+          <button class="btn ghost" data-action="toast" data-kind="success" data-text="已儲存">成功 Toast</button>
+        </div>
+        <p class="small muted" style="margin:12px 0 0">Modal 進場為 zoomBig（scale 0.8→1，帶回彈），開啟時 Tab 鎖在框內、關閉時還原焦點。</p>
+      </div>
+    </section>
+
+    <!-- Drawer -->
+    <section class="section" data-reveal data-nav="抽屜 Drawer" id="drawer-demo">
+      <h2 class="section-head">抽屜 Drawer（四個方向）</h2>
+      <div class="card">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn ghost" data-drawer="left">← 左側</button>
+          <button class="btn ghost" data-drawer="right">右側 →</button>
+          <button class="btn ghost" data-drawer="top">↑ 上側</button>
+          <button class="btn ghost" data-drawer="bottom">↓ 下側</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popconfirm -->
+    <section class="section" data-reveal data-nav="氣泡確認 Popconfirm" id="popconfirm">
+      <h2 class="section-head">氣泡確認 Popconfirm</h2>
+      <p class="section-sub">在觸發元素旁就地確認，避免打斷流程的完整 Modal。</p>
+      <div class="card">
+        <div class="popconfirm" data-ok-msg="項目已刪除">
+          <button class="btn danger pc-trigger">刪除項目</button>
+          <div class="popconfirm-pop">
+            <div class="pc-row">
+              <span class="pc-ico"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+              <div class="pc-msg">確定要刪除這個項目嗎？<br>此操作無法復原。</div>
+            </div>
+            <div class="pc-actions">
+              <button class="btn ghost sm pc-cancel">取消</button>
+              <button class="btn danger sm pc-ok">確定刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="section" data-reveal data-nav="進度 Progress" id="progress">
+      <h2 class="section-head">進度 Progress</h2>
+      <div class="card">
+        <label>線形 Progress</label>
+        <div class="bar" style="margin-bottom:12px"><i style="width:64%"></i></div>
+        <div class="bar success" style="margin-bottom:12px"><i style="width:100%"></i></div>
+        <div class="bar error lg" style="margin-bottom:18px"><i style="width:42%"></i></div>
+
+        <label style="margin-bottom:12px">環形 Progress（進入視窗時填充）</label>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center">
+          <div class="progress-circle" data-percent="72" style="width:88px;height:88px">
+            <svg width="88" height="88" viewBox="0 0 88 88"><circle class="pc-track" cx="44" cy="44" r="38" stroke-width="7"></circle><circle class="pc-fill" cx="44" cy="44" r="38" stroke-width="7"></circle></svg>
+            <div class="pc-label">72%</div>
+          </div>
+          <div class="progress-circle success" data-percent="100" style="width:88px;height:88px">
+            <svg width="88" height="88" viewBox="0 0 88 88"><circle class="pc-track" cx="44" cy="44" r="38" stroke-width="7"></circle><circle class="pc-fill" cx="44" cy="44" r="38" stroke-width="7"></circle></svg>
+            <div class="pc-label"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--p-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          </div>
+          <div class="progress-circle error" data-percent="42" style="width:88px;height:88px">
+            <svg width="88" height="88" viewBox="0 0 88 88"><circle class="pc-track" cx="44" cy="44" r="38" stroke-width="7"></circle><circle class="pc-fill" cx="44" cy="44" r="38" stroke-width="7"></circle></svg>
+            <div class="pc-label">42%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="section" data-reveal data-nav="結果 Result" id="result">
+      <h2 class="section-head">結果 Result</h2>
+      <p class="section-sub">操作結果頁，支援 <code>.success</code> / <code>.error</code> / <code>.warn</code> / <code>.info</code>。</p>
+      <div class="card">
+        <div class="result success">
+          <div class="res-ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="res-title">提交成功</div>
+          <div class="res-sub">你的訂單已建立，我們會在出貨後以 email 通知你。</div>
+          <div class="res-actions"><button class="btn">返回首頁</button><button class="btn ghost">查看訂單</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skeleton -->
+    <section class="section" data-reveal data-nav="骨架屏 Skeleton" id="skeleton">
+      <h2 class="section-head">骨架屏 Skeleton</h2>
+      <div class="card">
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <div class="skeleton circle"></div>
+          <div style="flex:1"><div class="skeleton line"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spin -->
+    <section class="section" data-reveal data-nav="載入中 Spin" id="spin">
+      <h2 class="section-head">載入中 Spin</h2>
+      <div class="card" style="display:flex;gap:18px;align-items:center">
+        <span class="spinner"></span><span class="spinner sm"></span>
+        <span class="small muted">載入中…</span>
+        <button class="btn loading" style="margin-left:8px">載入中按鈕</button>
+      </div>
+    </section>
+
+    <!-- Empty -->
+    <section class="section" data-reveal data-nav="空狀態 Empty" id="empty">
+      <h2 class="section-head">空狀態 Empty</h2>
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <div class="es-title">這裡還沒有內容</div>
+        <div class="es-sub">目前沒有符合條件的項目。建立第一個項目，或調整篩選條件再試一次。</div>
+        <button class="btn" data-action="message" data-kind="success" data-text="已建立項目">＋ 建立項目</button>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /shell -->
+
+<div id="nubo-overlays"></div>
+
+<script src="../partials/layout.js"></script>
+<script src="../js/components.js"></script>
+</body>
+</html>

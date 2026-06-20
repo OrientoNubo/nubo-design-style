@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料展示 Data Display · Nubo Design Style</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/nubo-design.css">
+
+<script>
+  (function () {
+    var mode = localStorage.getItem("nubo-theme") || "system";
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", mode === "system" ? (dark ? "dark" : "light") : mode);
+    var a = localStorage.getItem("nubo-accent");
+    if (a) {
+      document.documentElement.style.setProperty("--p-accent", a);
+      var m = a.replace("#", ""), r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+      document.documentElement.style.setProperty("--p-accent-ink", (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? "#1a1a1a" : "#ffffff");
+    }
+  })();
+</script>
+</head>
+<body data-page="data-display" data-root="../">
+
+<div id="nubo-chrome"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="nubo-sidebar"></aside>
+  <div class="content">
+
+    <!-- 表格 -->
+    <section class="section" data-reveal data-nav="表格 Table" id="table">
+      <h2 class="section-head">表格 Table</h2>
+      <p class="section-sub">點欄位標題排序、勾選列、sticky 表頭、斑馬紋與分頁。</p>
+      <div class="table-toolbar">
+        <strong style="color:var(--p-dark)">服務清單</strong>
+        <span class="table-selinfo" id="tblSel">未選取任何列</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table zebra" data-sortable data-selectable data-selinfo="tblSel">
+          <thead><tr>
+            <th class="col-check"><input type="checkbox" aria-label="全選"></th>
+            <th class="sortable">名稱 <span class="sort-ico"></span></th>
+            <th class="sortable">路徑 <span class="sort-ico"></span></th>
+            <th class="sortable">狀態 <span class="sort-ico"></span></th>
+            <th class="sortable">延遲 (ms) <span class="sort-ico"></span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Auth 服務</td><td><code>/auth</code></td><td><span class="dot ok">就緒</span></td><td>12</td></tr>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Gateway</td><td><code>/gateway</code></td><td><span class="dot ok">就緒</span></td><td>8</td></tr>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Billing</td><td><code>/billing</code></td><td><span class="dot down">離線</span></td><td>—</td></tr>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Search</td><td><code>/search</code></td><td><span class="dot ok">就緒</span></td><td>24</td></tr>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Media CDN</td><td><code>/cdn</code></td><td><span class="dot ok">就緒</span></td><td>5</td></tr>
+            <tr><td class="col-check"><input type="checkbox"></td><td>Worker</td><td><code>/worker</code></td><td><span class="dot ok">就緒</span></td><td>31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span class="muted small">共 6 筆</span>
+        <div class="pagination">
+          <button disabled>‹</button>
+          <button aria-current="page">1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 標籤 -->
+    <section class="section" data-reveal data-nav="標籤 Tag" id="tag">
+      <h2 class="section-head">標籤 Tag、徽章 Badge 與狀態點</h2>
+      <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="tag">預設</span>
+        <span class="tag success"><span class="tag-dot"></span>成功</span>
+        <span class="tag warn"><span class="tag-dot"></span>警示</span>
+        <span class="tag error"><span class="tag-dot"></span>錯誤</span>
+        <span class="tag processing"><span class="tag-dot"></span>處理中</span>
+        <span class="tag neutral">中性</span>
+        <span class="tag">可關閉 <button class="x" aria-label="移除">×</button></span>
+        <span style="width:1px;height:22px;background:var(--p-border)"></span>
+        <span class="badge">DEFAULT</span>
+        <span class="badge success">SUCCESS</span>
+        <span class="badge error">FAILED</span>
+        <span class="badge muted">QUEUED</span>
+        <span class="dot ok">就緒 · 12 ms</span>
+        <span class="dot down">離線</span>
+        <span class="chip">可移除標籤 <button class="x" aria-label="移除">×</button></span>
+      </div>
+    </section>
+
+    <!-- 頭像 -->
+    <section class="section" data-reveal data-nav="頭像 Avatar" id="avatar">
+      <h2 class="section-head">頭像 Avatar</h2>
+      <div class="card" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <span class="avatar sm">N</span>
+        <span class="avatar">AB</span>
+        <span class="avatar lg">CD</span>
+        <span class="avatar" style="background:var(--p-success)">EF</span>
+        <div class="avatar-group">
+          <span class="avatar">A</span><span class="avatar" style="background:var(--p-dark)">B</span><span class="avatar" style="background:var(--p-success)">C</span><span class="avatar" style="background:var(--p-muted)">+5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卡片 -->
+    <section class="section" data-reveal data-nav="卡片 Card" id="card">
+      <h2 class="section-head">卡片 Card 與磚塊 Tile</h2>
+      <div class="tile-grid">
+        <a class="tile" href="#" draggable="false">
+          <div class="tile-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
+          <div class="tile-row"><div class="tile-name">專案 A</div><span class="dot ok">就緒</span></div>
+          <div class="tile-sub">最近更新於今天</div>
+          <div class="tile-meta">/projects/a</div>
+        </a>
+        <a class="tile" href="#" draggable="false">
+          <div class="tile-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg></div>
+          <div class="tile-row"><div class="tile-name">分析儀表板</div><span class="dot ok">就緒</span></div>
+          <div class="tile-sub">即時數據</div>
+          <div class="tile-meta">/dashboard</div>
+        </a>
+        <div class="tile tile-placeholder">
+          <div class="tile-thumb"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--p-muted)"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="tile-name">新增項目</div>
+          <div class="tile-sub">預留位（未實作）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 統計 -->
+    <section class="section" data-reveal data-nav="統計 Statistic" id="statistic">
+      <h2 class="section-head">統計數據 Statistic</h2>
+      <p class="section-sub">進入視窗時數字會從 0 遞增（count-up）。</p>
+      <div class="stat-grid">
+        <div class="stat statistic"><div class="st-title">總營收</div><div class="st-value up"><span class="st-prefix">$</span><span data-count="128430">0</span></div></div>
+        <div class="stat statistic"><div class="st-title">活躍用戶</div><div class="st-value"><span data-count="9842">0</span><span class="st-suffix">人</span></div></div>
+        <div class="stat statistic"><div class="st-title">轉換率</div><div class="st-value down"><span data-count="3.8">0</span><span class="st-suffix">%</span></div></div>
+        <div class="stat statistic"><div class="st-title">平均延遲</div><div class="st-value"><span data-count="18">0</span><span class="st-suffix">ms</span></div></div>
+      </div>
+    </section>
+
+    <!-- 描述 -->
+    <section class="section" data-reveal data-nav="描述 Descriptions" id="descriptions">
+      <h2 class="section-head">描述清單 Descriptions</h2>
+      <div class="descriptions">
+        <div class="desc-head">使用者資訊</div>
+        <table><tbody>
+          <tr><th>姓名</th><td>Nubo Lu</td><th>狀態</th><td><span class="tag success"><span class="tag-dot"></span>啟用</span></td></tr>
+          <tr><th>信箱</th><td>user@nubo.dev</td><th>角色</th><td>管理員</td></tr>
+          <tr><th>方案</th><td>Pro</td><th>到期</th><td>2026-12-31</td></tr>
+          <tr><th>備註</th><td colspan="3">這是一段較長的描述內容，跨欄顯示。Descriptions 適合用於詳情頁的 key-value 呈現。</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- 清單 -->
+    <section class="section" data-reveal data-nav="清單 List" id="list">
+      <h2 class="section-head">清單 List</h2>
+      <div class="list-group">
+        <div class="item"><span class="avatar sm">A</span><div class="grow"><div class="title">第一個清單項目</div><div class="sub">附頭像、標題與副標</div></div><span class="badge success">啟用</span></div>
+        <div class="item"><span class="avatar sm" style="background:var(--p-muted)">B</span><div class="grow"><div class="title">第二個清單項目</div><div class="sub">hover 時背景變色</div></div><button class="btn ghost sm">管理</button></div>
+        <div class="item"><span class="avatar sm" style="background:var(--p-dark)">C</span><div class="grow"><div class="title">第三個清單項目</div><div class="sub">可放任意右側操作</div></div><span class="dot ok">線上</span></div>
+      </div>
+    </section>
+
+    <!-- 樹 -->
+    <section class="section" data-reveal data-nav="樹狀 Tree" id="tree">
+      <h2 class="section-head">樹狀結構 Tree</h2>
+      <p class="section-sub">點箭頭或節點展開／收合，點節點選取；勾選框會在父子間連動（含半選態）。</p>
+      <div class="card" style="display:flex;gap:40px;flex-wrap:wrap">
+        <div class="tree" id="treeSelect">
+          <ul>
+            <li>
+              <div class="tree-node"><span class="caret"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><svg class="tree-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>src</span></div>
+              <ul>
+                <li><div class="tree-node leaf"><span class="caret"></span><svg class="tree-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>index.html</span></div></li>
+                <li>
+                  <div class="tree-node"><span class="caret"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><svg class="tree-ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>css</span></div>
+                  <ul>
+                    <li><div class="tree-node leaf"><span class="caret"></span><svg class="tree-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span>tokens.css</span></div></li>
+                    <li><div class="tree-node leaf"><span class="caret"></span><svg class="tree-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span>nubo-design.css</span></div></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="tree" id="treeCheck">
+          <ul>
+            <li>
+              <div class="tree-node"><span class="caret"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><input type="checkbox"><span>全部權限</span></div>
+              <ul>
+                <li><div class="tree-node leaf"><span class="caret"></span><input type="checkbox" checked><span>讀取</span></div></li>
+                <li><div class="tree-node leaf"><span class="caret"></span><input type="checkbox"><span>寫入</span></div></li>
+                <li><div class="tree-node leaf"><span class="caret"></span><input type="checkbox"><span>刪除</span></div></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 折疊 -->
+    <section class="section" data-reveal data-nav="折疊 Collapse" id="collapse">
+      <h2 class="section-head">折疊面板 Collapse</h2>
+      <div class="accordion">
+        <details open><summary>什麼是 Nubo Design Style？</summary><div class="acc-body">一套可重用的網頁設計風格系統，提供設計 token 與成套元件，支援 light / dark 雙主題。</div></details>
+        <details><summary>如何套用到我的頁面？</summary><div class="acc-body">在 <code>&lt;head&gt;</code> 依序引入 <code>tokens.css</code> 與 <code>nubo-design.css</code>，並加上 no-flash 主題初始化腳本即可。</div></details>
+        <details><summary>支援哪些瀏覽器？</summary><div class="acc-body">使用標準 CSS 變數與現代特性，支援所有主流的現代瀏覽器。</div></details>
+      </div>
+    </section>
+
+    <!-- 時間軸 -->
+    <section class="section" data-reveal data-nav="時間軸 Timeline" id="timeline">
+      <h2 class="section-head">時間軸 Timeline</h2>
+      <div class="card">
+        <ul class="timeline">
+          <li><div class="tl-time">09:24</div><div class="tl-title">建立專案</div><div class="small muted">初始化儲存庫</div></li>
+          <li><div class="tl-time">11:05</div><div class="tl-title">完成設計稿</div><div class="small muted">套用 Nubo 風格</div></li>
+          <li><div class="tl-time">14:30</div><div class="tl-title">部署上線</div><div class="small muted">通過所有檢查</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 圖片 -->
+    <section class="section" data-reveal data-nav="圖片 Image" id="image">
+      <h2 class="section-head">圖片 Image 與預覽</h2>
+      <p class="section-sub">hover 放大 + 遮罩；點擊開啟全螢幕 lightbox（點背景或按 Esc 關閉）。</p>
+      <div class="card" style="display:flex;gap:14px;flex-wrap:wrap">
+        <div class="img-thumb" style="width:180px;height:120px">
+          <svg viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ig1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c96c49"/><stop offset="1" stop-color="#7a3b27"/></linearGradient></defs><rect width="180" height="120" fill="url(#ig1)"/><circle cx="138" cy="34" r="20" fill="rgba(255,255,255,.35)"/></svg>
+          <span class="img-mask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </div>
+        <div class="img-thumb" style="width:180px;height:120px">
+          <svg viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ig2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e8b57"/><stop offset="1" stop-color="#1f5c3a"/></linearGradient></defs><rect width="180" height="120" fill="url(#ig2)"/><path d="M0 96 L60 60 L110 86 L180 40 L180 120 L0 120 Z" fill="rgba(255,255,255,.22)"/></svg>
+          <span class="img-mask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </div>
+        <div class="img-thumb" style="width:180px;height:120px">
+          <svg viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ig3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#373734"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><rect width="180" height="120" fill="url(#ig3)"/><rect x="24" y="30" width="60" height="60" rx="8" fill="rgba(255,255,255,.25)"/></svg>
+          <span class="img-mask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二維碼 -->
+    <section class="section" data-reveal data-nav="二維碼 QRCode" id="qrcode">
+      <h2 class="section-head">二維碼 QRCode</h2>
+      <p class="section-sub">離線產生（vendored qrcodejs），輸入文字／網址即時更新，可掃描。</p>
+      <div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div class="qrcode" data-qr="https://github.com/ant-design/ant-design" data-qr-input="qrInput"></div>
+        <div class="field" style="margin:0;max-width:320px">
+          <label for="qrInput">內容</label>
+          <input id="qrInput" type="text" value="https://github.com/ant-design/ant-design">
+          <div class="help">改變內容會即時重新產生二維碼。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提示 -->
+    <section class="section" data-reveal data-nav="提示 Tooltip" id="tooltip">
+      <h2 class="section-head">提示 Tooltip 與 Popover</h2>
+      <div class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+        <span class="pill accent" data-tip="這是純 CSS 的 hover tooltip，背景用 --p-dark 反白。" tabindex="0">Hover 看 Tooltip</span>
+        <div class="menu">
+          <button class="btn outline" aria-haspopup="true" aria-expanded="false">點擊顯示 Popover</button>
+          <div class="popover">
+            <strong style="color:var(--p-dark)">提示氣泡</strong>
+            <p style="margin:6px 0 0" class="small muted">Popover 可放更多內容、連結或表單；點擊外部關閉。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /shell -->
+
+<div id="nubo-overlays"></div>
+
+<script src="../js/vendor/qrcode.min.js"></script>
+<script src="../partials/layout.js"></script>
+<script src="../js/components.js"></script>
+</body>
+</html>
